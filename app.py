@@ -254,6 +254,8 @@ def delete_review(review_id):
     flash('Review deleted.')
     return redirect(url_for('dashboard'))
 
+# Always initialize DB on startup (important for Render/gunicorn)
+init_db()
+
 if __name__ == '__main__':
-    init_db()
     app.run(debug=True)
